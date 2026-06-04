@@ -8,37 +8,18 @@ from html import escape
 from pathlib import Path
 import re
 
+from config import (
+    ROOT,
+    PROMPTS_DIR,
+    CATEGORY_ORDER,
+    CATEGORY_DESCRIPTIONS,
+    detect_repo_url,
+)
 
-ROOT = Path(__file__).resolve().parents[1]
-PROMPTS_DIR = ROOT / "prompts"
 DOCS_DIR = ROOT / "docs"
 OUTPUT = DOCS_DIR / "index.html"
 
-REPO_URL = "https://github.com/yaojingang/yao-open-prompts"
-
-CATEGORY_ORDER = [
-    "AI方法",
-    "AI工作",
-    "AI学习",
-    "AI生活",
-    "AI教育",
-    "AI内容",
-    "AI编程",
-    "AI营销",
-    "AI思考",
-]
-
-CATEGORY_DESCRIPTIONS = {
-    "AI方法": "元提示词、反编译、网页逆向、提示词工程框架",
-    "AI工作": "企业调研、合同、客服、销售、产品原型、PPT、网页",
-    "AI学习": "学习方法、记忆术、费曼提问、习惯养成",
-    "AI生活": "健康、亲子、生活创作",
-    "AI教育": "儿童教育、互动学习页面、小游戏生成、教学活动",
-    "AI内容": "写作、润色、标题、公众号HTML、视频、图像、PPT创意",
-    "AI编程": "架构设计、系统方案、开发协作",
-    "AI营销": "GEO文章生成、Schema.org结构化数据、AI搜索优化",
-    "AI思考": "批判思维、记忆宫殿、标题灵感、思维工具",
-}
+REPO_URL = detect_repo_url()
 
 CATEGORY_COLORS = {
     "AI方法": "#2563eb",
@@ -200,6 +181,19 @@ def load_prompts() -> list[Prompt]:
         for s in skipped:
             print(f"  - {s}", file=sys.stderr)
     return prompts
+
+
+def validate_slugs(prompts: list[Prompt]) -> None:
+    """Warn about slugs listed in REPRESENTATIVE_SLUGS or FEATURED_SLUGS that
+    don't match any prompt file."""
+    known = {p.slug for p in prompts}
+    for category, slugs in REPRESENTATIVE_SLUGS.items():
+        for slug in slugs:
+            if slug not in known:
+                print(f"WARNING: representative slug '{slug}' in category '{category}' not found", file=sys.stderr)
+    for slug in FEATURED_SLUGS:
+        if slug not in known:
+            print(f"WARNING: featured slug '{slug}' not found", file=sys.stderr)
 
 
 def html_attrs(attrs: dict[str, str]) -> str:
@@ -860,6 +854,7 @@ def main() -> None:
     if not prompts:
         print("Error: no prompts loaded; cannot generate webpage", file=sys.stderr)
         sys.exit(1)
+    validate_slugs(prompts)
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     html = "\n".join(line.rstrip() for line in build_html(prompts).splitlines()) + "\n"
     try:

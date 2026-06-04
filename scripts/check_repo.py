@@ -56,6 +56,8 @@ def main():
         if title in titles:
             warnings.append(f'duplicate title: {title} ({titles[title]}, {rel})')
         titles[title] = rel
+        if not fm.get('created'):
+            warnings.append(f'{rel}: empty created date')
         if '<span style=' in body or '</span>' in body:
             errors.append(f'{rel}: contains Feishu span style')
         if 'images/《姚金刚提示词合集》' in body or 'files/《姚金刚提示词合集》' in body:
