@@ -27,7 +27,10 @@ def parse_frontmatter(path: Path):
 def main():
     errors = []
     warnings = []
-    files = [p for p in sorted(PROMPTS.rglob('*.md')) if p.name != 'README.md']
+    files = [
+        p for p in sorted(PROMPTS.rglob('*.md'))
+        if p.name != 'README.md' and str(p.resolve()).startswith(str(ROOT))
+    ]
     titles = {}
     for path in files:
         fm, body = parse_frontmatter(path)

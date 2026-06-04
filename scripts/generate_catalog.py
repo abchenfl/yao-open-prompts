@@ -42,6 +42,8 @@ def main():
     for path in sorted(PROMPTS.rglob('*.md')):
         if path.name == 'README.md':
             continue
+        if not str(path.resolve()).startswith(str(ROOT)):
+            continue
         fm = parse_frontmatter(path)
         if not fm:
             continue

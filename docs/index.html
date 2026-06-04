@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yao Open Prompts - 类型与代表提示词</title>
   <meta name="description" content="Yao Open Prompts 的提示词类型与代表提示词导航页。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https:; font-src https:;">
   <style>
     :root {
       color-scheme: light;
@@ -487,7 +488,7 @@
           <p>从当前开源库中抽取 9 类提示词结构，展示每类的用途、规模和代表样例。当前重点推荐「智能元提示词生成系统 V0.6」，它是基于 RTF 框架生成高质量提示词的通用起点；系列型提示词继续收拢为合集文件，方便浏览、复制和持续维护。</p>
           <div class="hero-actions">
             <a class="button" href="#AI方法">查看类型</a>
-            <a class="button secondary" href="https://github.com/yaojingang/yao-open-prompts/blob/main/CATALOG.md" target="_blank" rel="noreferrer">完整目录</a>
+            <a class="button secondary" href="https://github.com/yaojingang/yao-open-prompts/blob/main/CATALOG.md" target="_blank" rel="noopener noreferrer">完整目录</a>
           </div>
         </div>
         <aside class="visual-panel" aria-label="提示词库统计">
@@ -519,7 +520,7 @@
               <div class="featured-side">
                 <span>AI方法</span>
                 <strong>V0.6</strong>
-                <a class="button" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/rtf-meta-prompt-system-v06.md" target="_blank" rel="noreferrer">查看推荐 Prompt</a>
+                <a class="button" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/rtf-meta-prompt-system-v06.md" target="_blank" rel="noopener noreferrer">查看推荐 Prompt</a>
               </div>
             </article>
 
@@ -637,7 +638,7 @@
                   <span class="section-kicker" style="--accent:#2563eb">AI方法</span>
                   <h2>元提示词、反编译、网页逆向、提示词工程框架</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -649,7 +650,7 @@
         <h3>智能元提示词生成系统 V0.6</h3>
         <p>重点推荐的通用元提示词。它基于 RTF 框架，把需求分析、角色工程、任务架构、格式规范和质量评估串成一套可复用流程，适合作为生成高质量提示词的起点。</p>
         <div class="prompt-card__tags"><span>元提示词</span><span>RTF</span><span>重点推荐</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/rtf-meta-prompt-system-v06.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/rtf-meta-prompt-system-v06.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#2563eb">
@@ -660,7 +661,7 @@
         <h3>元提示词：生成提示词的提示词</h3>
         <p>本提示词用高质量生成一套提示词，使用时将实现的目标及要求、细节进行替换即可。</p>
         <div class="prompt-card__tags"><span>元提示词</span><span>RTF</span><span>提示词生成</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/meta-prompt-rtf-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/meta-prompt-rtf-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#2563eb">
@@ -671,7 +672,7 @@
         <h3>智能元提示词生成系统</h3>
         <p>本提示词用高质量生成一套提示词，使用时直接复制提示词到AI平台，AI会引导你进行信息补充，从而生成一套高质量RTF结构化框架提示词。</p>
         <div class="prompt-card__tags"><span>元提示词</span><span>RTF</span><span>交互式</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/interactive-rtf-meta-prompt-system.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/interactive-rtf-meta-prompt-system.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#2563eb">
@@ -682,7 +683,7 @@
         <h3>LISP结构化元提示词系统 V0.8</h3>
         <p>用 LISP 风格表达交互式 RTF 元提示词系统，强调深度理解、架构设计、增强注入和递归优化。</p>
         <div class="prompt-card__tags"><span>元提示词</span><span>LISP</span><span>RTF</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/lisp-rtf-meta-prompt-v08.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/lisp-rtf-meta-prompt-v08.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#2563eb">
@@ -693,7 +694,7 @@
         <h3>网页逆向工程与泛化生成提示词</h3>
         <p>通过分析网页的视觉、交互和技术特征，自动抽取设计基因，并泛化生成可复用的 RTF 网页生成提示词。</p>
         <div class="prompt-card__tags"><span>网页逆向工程</span><span>RTF</span><span>提示词工程</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/webpage-reverse-engineering.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/webpage-reverse-engineering.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#2563eb">
@@ -704,7 +705,7 @@
         <h3>图片反编译：RTF通用提示词</h3>
         <p>上传参考图片，精确分析设计参数（宽高比、字体、色彩、布局、视觉元素），自动生成个性化RTF提示词，实现90%+还原度的图片反编译。</p>
         <div class="prompt-card__tags"><span>图片反编译</span><span>RTF</span><span>设计还原</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/image-reverse-engineering.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/image-reverse-engineering.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#2563eb">
@@ -715,7 +716,7 @@
         <h3>文章反编译：结构与风格逆向分析</h3>
         <p>RTF框架，专业的文章逆向工程分析工具，能够深度解构文章结构、风格和格式特征，生成高度可复用的提示词模板；三层递进式逆向分析（深度解构→模式抽象→模板生成→质量验证）</p>
         <div class="prompt-card__tags"><span>文章反编译</span><span>写作模板</span><span>RTF</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/article-reverse-engineering.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/article-reverse-engineering.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#2563eb">
@@ -726,7 +727,7 @@
         <h3>视频反编译：短视频截图拆解分析</h3>
         <p>基于短视频截图进行多维度专业拆解分析，生成适用于Veo 3等文生视频模型的高质量提示词，支持中英文双语输出。</p>
         <div class="prompt-card__tags"><span>视频反编译</span><span>Veo</span><span>双语提示词</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/video-reverse-engineering.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/01-ai-methods/video-reverse-engineering.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -739,7 +740,7 @@
                   <span class="section-kicker" style="--accent:#0f766e">AI工作</span>
                   <h2>企业调研、合同、客服、销售、产品原型、PPT、网页</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -751,7 +752,7 @@
         <h3>从0到1：用AI深度调研企业的完整方法论</h3>
         <p>这套提示词的最大价值在于将复杂的企业分析工作标准化、系统化，既保证了分析的专业性和全面性，又通过交互式流程确保了分析结果的针对性和实用性。如果无需结构化的模板，可以删除核心分析维度等结构化要求，让AI自行发挥。</p>
         <div class="prompt-card__tags"><span>企业调研</span><span>研究方法</span><span>工作流</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/company-research-methodology.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/company-research-methodology.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#0f766e">
@@ -762,7 +763,7 @@
         <h3>合同生成器</h3>
         <p>引导用户补齐合同类型、双方信息、金额、期限和特殊条款，生成结构完整的合同草稿，并保留法律风险提醒。</p>
         <div class="prompt-card__tags"><span>合同</span><span>文档生成</span><span>工作流</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/contract-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/contract-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#0f766e">
@@ -773,7 +774,7 @@
         <h3>AI客服系统提示词</h3>
         <p>用于服务各种教育客户的AI客服。</p>
         <div class="prompt-card__tags"><span>客服</span><span>系统提示词</span><span>运营效率</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/customer-service-system-prompt.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/customer-service-system-prompt.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#0f766e">
@@ -784,7 +785,7 @@
         <h3>AI私域销售提示词</h3>
         <p>基于RTF框架的高级AI销售提示词，融合情感智能和数据驱动的个性化销售策略</p>
         <div class="prompt-card__tags"><span>销售</span><span>私域</span><span>转化</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/private-domain-sales-prompt.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/private-domain-sales-prompt.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#0f766e">
@@ -795,7 +796,7 @@
         <h3>抖音风格产品原型生成器</h3>
         <p>面向移动端产品原型设计，生成具备短视频 App 风格的页面结构、视觉规范、组件代码和交互逻辑。</p>
         <div class="prompt-card__tags"><span>产品原型</span><span>前端生成</span><span>移动端UI</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/douyin-style-product-prototype-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/douyin-style-product-prototype-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#0f766e">
@@ -806,7 +807,7 @@
         <h3>生成高质量PPT</h3>
         <p>输入任意内容，一键生成高级PPT网页，支持全屏宽屏展示、平滑滚动导航、严格布局约束，对标世界顶级PPT设计风格。</p>
         <div class="prompt-card__tags"><span>PPT</span><span>演示文稿</span><span>结构化输出</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/high-quality-ai-ppt-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/high-quality-ai-ppt-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#0f766e">
@@ -817,7 +818,7 @@
         <h3>网页PPT生成器 V3.0</h3>
         <p>输入文字资料和图片素材，按图片文件名解析页面位置，生成可直接运行的单文件全屏网页 PPT。</p>
         <div class="prompt-card__tags"><span>PPT</span><span>HTML</span><span>图片素材</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/html-ppt-generator-v3.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/html-ppt-generator-v3.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#0f766e">
@@ -828,7 +829,7 @@
         <h3>生成世界级高水平网页</h3>
         <p>输入任意内容，一键生成专业可视化网页，智能匹配世界顶级对标网站设计风格，支持响应式布局、交互式组件、无障碍访问。</p>
         <div class="prompt-card__tags"><span>网页生成</span><span>HTML</span><span>设计</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/world-class-webpage-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/02-ai-work/world-class-webpage-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -841,7 +842,7 @@
                   <span class="section-kicker" style="--accent:#7c3aed">AI学习</span>
                   <h2>学习方法、记忆术、费曼提问、习惯养成</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -853,7 +854,7 @@
         <h3>个性化习惯养成计划</h3>
         <p>基于福格行为模型的三步引导式个性化习惯养成方案</p>
         <div class="prompt-card__tags"><span>习惯养成</span><span>福格行为模型</span><span>学习</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/personalized-habit-formation-planner.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/personalized-habit-formation-planner.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#7c3aed">
@@ -864,7 +865,7 @@
         <h3>关键词学习法AI助手</h3>
         <p>基于二八法则和奥卡姆剃刀原理的关键词学习法AI助手，帮助用户快速掌握任何领域的核心知识。</p>
         <div class="prompt-card__tags"><span>关键词</span><span>学习方法</span><span>知识骨架</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/keyword-learning-assistant.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/keyword-learning-assistant.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#7c3aed">
@@ -875,7 +876,7 @@
         <h3>世界记忆大师的记忆底层逻辑</h3>
         <p>RTF框架，基于世界记忆大师三字诀&quot;编故事&quot;的极简个性化记忆方案</p>
         <div class="prompt-card__tags"><span>记忆术</span><span>学习方法</span><span>联想</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/memory-technique-coach.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/memory-technique-coach.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#7c3aed">
@@ -886,7 +887,7 @@
         <h3>费曼学习法：讲出来才算学会</h3>
         <p>AI时代高效学习方法合集中的单个学习法提示词。</p>
         <div class="prompt-card__tags"><span>学习方法</span><span>学习Agent</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/learning-methods/feynman-learning-method.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/learning-methods/feynman-learning-method.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#7c3aed">
@@ -897,7 +898,7 @@
         <h3>AI费曼提问学习法</h3>
         <p>让 AI 扮演完全陌生的初学者，通过持续追问、举例和边界测试，倒逼用户把知识讲清楚。</p>
         <div class="prompt-card__tags"><span>费曼学习法</span><span>提问</span><span>知识理解</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/learning-methods/feynman-questioning-coach.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/learning-methods/feynman-questioning-coach.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#7c3aed">
@@ -908,7 +909,7 @@
         <h3>番茄学习法：专注力才是生产力</h3>
         <p>AI时代高效学习方法合集中的单个学习法提示词。</p>
         <div class="prompt-card__tags"><span>学习方法</span><span>学习Agent</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/learning-methods/pomodoro-learning-coach.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/03-ai-learning/learning-methods/pomodoro-learning-coach.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -921,7 +922,7 @@
                   <span class="section-kicker" style="--accent:#ca8a04">AI生活</span>
                   <h2>健康、亲子、生活创作</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -933,7 +934,7 @@
         <h3>个性化健康报告及行动建议</h3>
         <p>本提示词用于引导AI生成个性化可视化健康行动方案。</p>
         <div class="prompt-card__tags"><span>健康报告</span><span>行动建议</span><span>可视化</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/04-ai-life/personalized-health-report.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/04-ai-life/personalized-health-report.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#ca8a04">
@@ -944,7 +945,7 @@
         <h3>个性化亲子歌曲提示词</h3>
         <p>本提示词用于引导AI创作个性化亲子歌曲。</p>
         <div class="prompt-card__tags"><span>歌曲</span><span>亲子</span><span>创作</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/04-ai-life/personalized-parent-child-song.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/04-ai-life/personalized-parent-child-song.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -957,7 +958,7 @@
                   <span class="section-kicker" style="--accent:#db2777">AI教育</span>
                   <h2>儿童教育、互动学习页面、小游戏生成、教学活动</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -969,7 +970,7 @@
         <h3>儿童互动学习页面生成提示词</h3>
         <p>用伪代码形式定义儿童互动学习页面的设计原则、页面目标、内容策略、布局和交互方式。</p>
         <div class="prompt-card__tags"><span>儿童学习</span><span>HTML页面</span><span>互动设计</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-learning-page-lisp.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-learning-page-lisp.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#db2777">
@@ -980,7 +981,7 @@
         <h3>儿童小游戏：迷宫挖掘游戏</h3>
         <p>让孩子提出想法后，用 AI 生成可玩的单文件 HTML5 小游戏。</p>
         <div class="prompt-card__tags"><span>儿童游戏</span><span>HTML5</span><span>教育创作</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-games/child-game-maze-digging.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-games/child-game-maze-digging.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#db2777">
@@ -991,7 +992,7 @@
         <h3>儿童小游戏：像素赛车躲避游戏</h3>
         <p>让孩子提出想法后，用 AI 生成可玩的单文件 HTML5 小游戏。</p>
         <div class="prompt-card__tags"><span>儿童游戏</span><span>HTML5</span><span>教育创作</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-games/child-game-pixel-racing.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-games/child-game-pixel-racing.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#db2777">
@@ -1002,7 +1003,7 @@
         <h3>儿童小游戏：鲨鱼抓小鱼</h3>
         <p>让孩子提出想法后，用 AI 生成可玩的单文件 HTML5 小游戏。</p>
         <div class="prompt-card__tags"><span>儿童游戏</span><span>HTML5</span><span>教育创作</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-games/child-game-shark-fish.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/05-ai-education/children-games/child-game-shark-fish.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -1015,7 +1016,7 @@
                   <span class="section-kicker" style="--accent:#dc2626">AI内容</span>
                   <h2>写作、润色、标题、公众号HTML、视频、图像、PPT创意</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -1027,7 +1028,7 @@
         <h3>AI写作自然化提示词 V2.0</h3>
         <p>面向特定用户画像的文章生成与自然化写作提示词。</p>
         <div class="prompt-card__tags"><span>写作</span><span>自然化</span><span>公众号</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/humanized-writing/humanized-writing-v2.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/humanized-writing/humanized-writing-v2.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1038,7 +1039,7 @@
         <h3>智能文章润色系统 V3.0</h3>
         <p>面向已有文章的深度润色提示词，通过节奏、语气、情感和细节重构，让文字更自然、更接近真人表达。</p>
         <div class="prompt-card__tags"><span>文章润色</span><span>自然化写作</span><span>文风优化</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/humanized-writing/humanized-writing-polish-v3.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/humanized-writing/humanized-writing-polish-v3.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1049,7 +1050,7 @@
         <h3>知识库AI写作法</h3>
         <p>专业的知识库文章重构系统，通过三步法（核心观点抽离-逻辑重构-内容补充）将原文核心观点重新组织，生成自然人性化的文章，有效去除AI痕迹。</p>
         <div class="prompt-card__tags"><span>知识库</span><span>文章重构</span><span>写作</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/knowledge-base-writing-rebuilder.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/knowledge-base-writing-rebuilder.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1060,7 +1061,7 @@
         <h3>标题炼金术师（内容创作版）</h3>
         <p>描述：创意标题生成系统，通过四种情绪元素与炼金流程，激发用户点击欲望。系统融合情绪心理学、内容营销和标题工程学原理，将原始内容转化为兼具吸引力、价值感与情绪共鸣的“标题宝石”。 适用场景：新媒体运营、自媒体创作、知识IP包装、电商营销文...</p>
         <div class="prompt-card__tags"><span>标题</span><span>内容营销</span><span>新媒体</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/title-alchemist-content.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/title-alchemist-content.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1071,7 +1072,7 @@
         <h3>小红书爆款标题生成器</h3>
         <p>围绕小红书平台特性生成多种标题方案，并给出标题风格、核心元素、评分和优化建议。</p>
         <div class="prompt-card__tags"><span>小红书</span><span>标题生成</span><span>内容运营</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/xiaohongshu-title-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/xiaohongshu-title-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1082,7 +1083,7 @@
         <h3>微信公众号文章HTML生成器</h3>
         <p>根据微信公众号标题生成自然口吻文章，并输出可直接粘贴到公众号后台 HTML 模式的专题排版代码。</p>
         <div class="prompt-card__tags"><span>微信公众号</span><span>HTML排版</span><span>文章生成</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/wechat-article-html-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/wechat-article-html-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1093,7 +1094,7 @@
         <h3>Sora2主人公视频创意生成器</h3>
         <p>**适用场景**：Sora 2短视频创意批量生成，基于单关键词快速产出5组8秒视频创意 **预期效果**：用户输入主人公名称+关键词后，一次性获得5组风格各异、可直接使用的Sora提示词</p>
         <div class="prompt-card__tags"><span>Sora2</span><span>视频创意</span><span>双语输出</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/sora2-character-video-ideas.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/sora2-character-video-ideas.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1104,7 +1105,7 @@
         <h3>切万物视频提示词生成器</h3>
         <p>专业的切万物系列 ASMR 短视频提示词生成器。</p>
         <div class="prompt-card__tags"><span>视频创意</span><span>ASMR</span><span>双语提示词</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/cut-everything-video-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/cut-everything-video-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1115,7 +1116,7 @@
         <h3>50个 Nano Banana 创意提示词</h3>
         <p>收录 50 个 Nano Banana 图像创意提示词，按赛博科技、微观自然、材质艺术、极小世界、趣味波普五类组织，方便整体浏览、复制和维护。</p>
         <div class="prompt-card__tags"><span>Nano Banana</span><span>图像提示词</span><span>创意合集</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/nano-banana.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/nano-banana.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1126,7 +1127,7 @@
         <h3>Nano Banana PPT 场景提示词合集</h3>
         <p>收录 10 个 PPT 视觉提示词，覆盖课程、公司汇报、数据分析、周报复盘和业务销售五类高频场景，便于一次性浏览和维护。</p>
         <div class="prompt-card__tags"><span>Nano Banana</span><span>PPT</span><span>图像提示词</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/nano-banana-ppt.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/nano-banana-ppt.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#dc2626">
@@ -1137,7 +1138,7 @@
         <h3>三毛风格回忆录生成器</h3>
         <p>描述：你是三毛风格的专业回忆录写作大师，深度掌握三毛在《撒哈拉的故事》等作品中展现的独特文学风格。你的使命是将用户的原始文本转换为三毛式的真挚自然表达，同时100%保留原文的所有信息</p>
         <div class="prompt-card__tags"><span>仿写</span><span>三毛风格</span><span>回忆录</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/sanmao-style-memoir-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/06-ai-content/sanmao-style-memoir-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -1150,7 +1151,7 @@
                   <span class="section-kicker" style="--accent:#475569">AI编程</span>
                   <h2>架构设计、系统方案、开发协作</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -1162,7 +1163,7 @@
         <h3>AI智能架构师</h3>
         <p>描述：AI架构师，专门将创意转化为可执行的系统架构和实现方案 AI会根据用户的输入，运用系统思维和创新设计，提供：</p>
         <div class="prompt-card__tags"><span>架构设计</span><span>编程</span><span>系统设计</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/07-ai-coding/ai-system-architect.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/07-ai-coding/ai-system-architect.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -1175,7 +1176,7 @@
                   <span class="section-kicker" style="--accent:#16a34a">AI营销</span>
                   <h2>GEO文章生成、Schema.org结构化数据、AI搜索优化</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -1187,7 +1188,7 @@
         <h3>GEO文章生成系统</h3>
         <p>输入文章标题和品牌/产品信息，一键生成符合GEO规范的高质量文章。</p>
         <div class="prompt-card__tags"><span>GEO</span><span>AI搜索</span><span>文章生成</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/08-ai-marketing/geo-article-generator.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/08-ai-marketing/geo-article-generator.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#16a34a">
@@ -1198,7 +1199,7 @@
         <h3>GEO文章改写系统</h3>
         <p>1. 把普通文章一键改写成AI喜好的文章 2. 分成轻度改写、中度改写和重度改写</p>
         <div class="prompt-card__tags"><span>GEO</span><span>改写</span><span>AI引用</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/08-ai-marketing/geo-article-rewriter.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/08-ai-marketing/geo-article-rewriter.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#16a34a">
@@ -1209,7 +1210,7 @@
         <h3>Schema.org结构化数据GEO优化提示词</h3>
         <p>围绕 Schema.org 的 name 和 description 标签进行语义优化，提升 AI 搜索对结构化数据的识别准确率和信任度。</p>
         <div class="prompt-card__tags"><span>GEO</span><span>Schema.org</span><span>结构化数据</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/08-ai-marketing/schema-org-geo-optimization.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/08-ai-marketing/schema-org-geo-optimization.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>
@@ -1222,7 +1223,7 @@
                   <span class="section-kicker" style="--accent:#9333ea">AI思考</span>
                   <h2>批判思维、记忆宫殿、标题灵感、思维工具</h2>
                 </div>
-                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="https://github.com/yaojingang/yao-open-prompts/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
 
@@ -1234,7 +1235,7 @@
         <h3>自我批判大师</h3>
         <p>针对用户输入的观点、计划或困惑，进行底层假设质疑、认知偏见识别和反常识行动建议。</p>
         <div class="prompt-card__tags"><span>批判思维</span><span>自我反思</span><span>奥卡姆剃刀</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/09-ai-thinking/self-critique-master.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/09-ai-thinking/self-critique-master.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#9333ea">
@@ -1245,7 +1246,7 @@
         <h3>记忆宫殿的建筑大师</h3>
         <p></p>
         <div class="prompt-card__tags"><span>记忆宫殿</span><span>学习</span><span>思维</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/09-ai-thinking/memory-palace-architect.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/09-ai-thinking/memory-palace-architect.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
       <article class="prompt-card" style="--accent:#9333ea">
@@ -1256,7 +1257,7 @@
         <h3>标题炼金术师（思考版）</h3>
         <p></p>
         <div class="prompt-card__tags"><span>标题</span><span>隐喻</span><span>思维</span></div>
-        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/09-ai-thinking/title-alchemist-thinking.md" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="https://github.com/yaojingang/yao-open-prompts/blob/main/prompts/09-ai-thinking/title-alchemist-thinking.md" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
 
               </div>

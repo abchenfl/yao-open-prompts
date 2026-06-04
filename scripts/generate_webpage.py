@@ -167,6 +167,8 @@ def load_prompts() -> list[Prompt]:
     for path in sorted(PROMPTS_DIR.rglob("*.md")):
         if path.name == "README.md":
             continue
+        if not str(path.resolve()).startswith(str(ROOT)):
+            continue
         fm, body = parse_frontmatter(path)
         if not fm:
             continue
@@ -233,7 +235,7 @@ def build_prompt_card(prompt: Prompt, color: str) -> str:
         <h3>{escape(prompt.title)}</h3>
         <p>{escape(desc)}</p>
         <div class="prompt-card__tags">{tag_list(prompt.tags)}</div>
-        <a class="prompt-link" href="{escape(prompt.github_url)}" target="_blank" rel="noreferrer">查看 Prompt</a>
+        <a class="prompt-link" href="{escape(prompt.github_url)}" target="_blank" rel="noopener noreferrer">查看 Prompt</a>
       </article>
     """
 
@@ -257,7 +259,7 @@ def build_featured(prompts: list[Prompt]) -> str:
               <div class="featured-side">
                 <span>{escape(prompt.category)}</span>
                 <strong>{escape(prompt.version)}</strong>
-                <a class="button" href="{escape(prompt.github_url)}" target="_blank" rel="noreferrer">查看推荐 Prompt</a>
+                <a class="button" href="{escape(prompt.github_url)}" target="_blank" rel="noopener noreferrer">查看推荐 Prompt</a>
               </div>
             </article>
             """
@@ -289,7 +291,7 @@ def build_sections(prompts: list[Prompt]) -> str:
                   <span class="section-kicker" style="--accent:{color}">{escape(category)}</span>
                   <h2>{escape(CATEGORY_DESCRIPTIONS[category])}</h2>
                 </div>
-                <a href="{REPO_URL}/tree/main/prompts" target="_blank" rel="noreferrer">完整目录</a>
+                <a href="{REPO_URL}/tree/main/prompts" target="_blank" rel="noopener noreferrer">完整目录</a>
               </div>
               <div class="prompt-grid">
                 {''.join(cards)}
@@ -314,6 +316,7 @@ def build_html(prompts: list[Prompt]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yao Open Prompts - 类型与代表提示词</title>
   <meta name="description" content="Yao Open Prompts 的提示词类型与代表提示词导航页。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https:; font-src https:;">
   <style>
     :root {{
       color-scheme: light;
@@ -796,7 +799,7 @@ def build_html(prompts: list[Prompt]) -> str:
           <p>从当前开源库中抽取 9 类提示词结构，展示每类的用途、规模和代表样例。当前重点推荐「智能元提示词生成系统 V0.6」，它是基于 RTF 框架生成高质量提示词的通用起点；系列型提示词继续收拢为合集文件，方便浏览、复制和持续维护。</p>
           <div class="hero-actions">
             <a class="button" href="#AI方法">查看类型</a>
-            <a class="button secondary" href="{REPO_URL}/blob/main/CATALOG.md" target="_blank" rel="noreferrer">完整目录</a>
+            <a class="button secondary" href="{REPO_URL}/blob/main/CATALOG.md" target="_blank" rel="noopener noreferrer">完整目录</a>
           </div>
         </div>
         <aside class="visual-panel" aria-label="提示词库统计">
