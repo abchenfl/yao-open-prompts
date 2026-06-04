@@ -1,38 +1,21 @@
 #!/usr/bin/env python3
-from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-PROMPTS = ROOT / 'prompts'
+from shared import ROOT, collect_prompt_files, parse_frontmatter
+
 REQUIRED = ['title', 'category', 'subcategory', 'source_section', 'author', 'version', 'status', 'tags']
 VALID_STATUS = {'active', 'draft', 'third-party-review'}
-
-
-def parse_frontmatter(path: Path):
-    text = path.read_text(encoding='utf-8')
-    if not text.startswith('---\n'):
-        return None, text
-    end = text.find('\n---\n', 4)
-    if end == -1:
-        return None, text
-    data = {}
-    for line in text[4:end].splitlines():
-        if ':' not in line:
-            continue
-        key, value = line.split(':', 1)
-        data[key.strip()] = value.strip().strip('"')
-    return data, text[end+5:]
 
 
 def main():
     errors = []
     warnings = []
-    files = [p for p in sorted(PROMPTS.rglob('*.md')) if p.name != 'README.md']
+    files = collect_prompt_files()
     titles = {}
     for path in files:
         fm, body = parse_frontmatter(path)
         rel = path.relative_to(ROOT)
-        if not fm:
+        if not fm or fm == {}:
             errors.append(f'{rel}: missing frontmatter')
             continue
         for key in REQUIRED:

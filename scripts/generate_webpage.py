@@ -4,28 +4,14 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 from html import escape
-from pathlib import Path
 import re
 
+from shared import ROOT, PROMPTS_DIR, CATEGORY_ORDER, collect_prompt_files, parse_frontmatter
 
-ROOT = Path(__file__).resolve().parents[1]
-PROMPTS_DIR = ROOT / "prompts"
 DOCS_DIR = ROOT / "docs"
 OUTPUT = DOCS_DIR / "index.html"
 
 REPO_URL = "https://github.com/yaojingang/yao-open-prompts"
-
-CATEGORY_ORDER = [
-    "AI方法",
-    "AI工作",
-    "AI学习",
-    "AI生活",
-    "AI教育",
-    "AI内容",
-    "AI编程",
-    "AI营销",
-    "AI思考",
-]
 
 CATEGORY_DESCRIPTIONS = {
     "AI方法": "元提示词、反编译、网页逆向、提示词工程框架",
@@ -136,24 +122,6 @@ class Prompt:
     slug: str
 
 
-def parse_frontmatter(path: Path) -> tuple[dict[str, str], str]:
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
-        return {}, text
-    end = text.find("\n---\n", 4)
-    if end == -1:
-        return {}, text
-    raw = text[4:end]
-    body = text[end + 5 :]
-    data = {}
-    for line in raw.splitlines():
-        if ":" not in line:
-            continue
-        key, value = line.split(":", 1)
-        data[key.strip()] = value.strip().strip('"')
-    return data, body
-
-
 def extract_description(body: str) -> str:
     match = re.search(r"## 简介\s+(.+?)(?:\n## |\Z)", body, re.S)
     if not match:
@@ -164,9 +132,7 @@ def extract_description(body: str) -> str:
 
 def load_prompts() -> list[Prompt]:
     prompts = []
-    for path in sorted(PROMPTS_DIR.rglob("*.md")):
-        if path.name == "README.md":
-            continue
+    for path in collect_prompt_files():
         fm, body = parse_frontmatter(path)
         if not fm:
             continue
