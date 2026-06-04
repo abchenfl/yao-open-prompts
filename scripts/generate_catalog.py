@@ -3,22 +3,9 @@ import sys
 from pathlib import Path
 from collections import defaultdict
 
-ROOT = Path(__file__).resolve().parents[1]
-PROMPTS = ROOT / 'prompts'
-CATALOG = ROOT / 'CATALOG.md'
+from config import ROOT, PROMPTS_DIR, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS
 
-CATEGORY_DESCRIPTIONS = {
-    'AI方法': '元提示词、反编译、网页逆向和提示词工程方法。',
-    'AI工作': '面向企业、合同、销售、客服、产品原型、PPT、网页等生产力场景。',
-    'AI学习': '学习方法、记忆术、费曼提问、习惯养成和学习助理。',
-    'AI生活': '健康、亲子歌曲等生活场景。',
-    'AI教育': '儿童教育、互动学习页面和小游戏创作。',
-    'AI内容': '写作、润色、标题、公众号 HTML、视频、图像和 PPT 创意。',
-    'AI编程': '架构设计和编程协作。',
-    'AI营销': 'GEO 内容生成、改写、Schema.org 结构化数据和营销增长。',
-    'AI思考': '批判思维、记忆、标题和思维类灵感提示词。',
-}
-CATEGORY_ORDER = list(CATEGORY_DESCRIPTIONS)
+CATALOG = ROOT / 'CATALOG.md'
 
 
 def parse_frontmatter(path: Path):
@@ -43,12 +30,12 @@ def parse_frontmatter(path: Path):
 
 
 def main():
-    if not PROMPTS.is_dir():
-        print(f'Error: prompts directory not found: {PROMPTS}', file=sys.stderr)
+    if not PROMPTS_DIR.is_dir():
+        print(f'Error: prompts directory not found: {PROMPTS_DIR}', file=sys.stderr)
         sys.exit(1)
     entries = []
     skipped = []
-    for path in sorted(PROMPTS.rglob('*.md')):
+    for path in sorted(PROMPTS_DIR.rglob('*.md')):
         if path.name == 'README.md':
             continue
         fm = parse_frontmatter(path)
