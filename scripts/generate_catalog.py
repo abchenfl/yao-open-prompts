@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 import sys
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-PROMPTS = ROOT / 'prompts'
+from shared import ROOT, PROMPTS_DIR, CATEGORY_ORDER, collect_prompt_files, parse_frontmatter
+
 CATALOG = ROOT / 'CATALOG.md'
 
 CATEGORY_DESCRIPTIONS = {
@@ -18,40 +18,16 @@ CATEGORY_DESCRIPTIONS = {
     'AI营销': 'GEO 内容生成、改写、Schema.org 结构化数据和营销增长。',
     'AI思考': '批判思维、记忆、标题和思维类灵感提示词。',
 }
-CATEGORY_ORDER = list(CATEGORY_DESCRIPTIONS)
-
-
-def parse_frontmatter(path: Path):
-    try:
-        text = path.read_text(encoding='utf-8')
-    except (OSError, UnicodeDecodeError) as exc:
-        print(f'Warning: cannot read {path}: {exc}', file=sys.stderr)
-        return None
-    if not text.startswith('---\n'):
-        return None
-    end = text.find('\n---\n', 4)
-    if end == -1:
-        return None
-    data = {}
-    for line in text[4:end].splitlines():
-        if ':' not in line:
-            continue
-        key, value = line.split(':', 1)
-        value = value.strip().strip('"')
-        data[key.strip()] = value
-    return data
 
 
 def main():
-    if not PROMPTS.is_dir():
-        print(f'Error: prompts directory not found: {PROMPTS}', file=sys.stderr)
+    if not PROMPTS_DIR.is_dir():
+        print(f'Error: prompts directory not found: {PROMPTS_DIR}', file=sys.stderr)
         sys.exit(1)
     entries = []
     skipped = []
-    for path in sorted(PROMPTS.rglob('*.md')):
-        if path.name == 'README.md':
-            continue
-        fm = parse_frontmatter(path)
+    for path in collect_prompt_files():
+        fm, _ = parse_frontmatter(path)
         if not fm:
             skipped.append(path.relative_to(ROOT).as_posix())
             continue
