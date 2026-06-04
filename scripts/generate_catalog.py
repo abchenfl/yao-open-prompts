@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import sys
 from pathlib import Path
 from collections import defaultdict
 
@@ -21,7 +22,11 @@ CATEGORY_ORDER = list(CATEGORY_DESCRIPTIONS)
 
 
 def parse_frontmatter(path: Path):
-    text = path.read_text(encoding='utf-8')
+    try:
+        text = path.read_text(encoding='utf-8')
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f'Warning: cannot read {path}: {exc}', file=sys.stderr)
+        return None
     if not text.startswith('---\n'):
         return None
     end = text.find('\n---\n', 4)
@@ -38,15 +43,24 @@ def parse_frontmatter(path: Path):
 
 
 def main():
+    if not PROMPTS.is_dir():
+        print(f'Error: prompts directory not found: {PROMPTS}', file=sys.stderr)
+        sys.exit(1)
     entries = []
+    skipped = []
     for path in sorted(PROMPTS.rglob('*.md')):
         if path.name == 'README.md':
             continue
         fm = parse_frontmatter(path)
         if not fm:
+            skipped.append(path.relative_to(ROOT).as_posix())
             continue
         rel = path.relative_to(ROOT).as_posix()
         entries.append((rel, fm))
+    if skipped:
+        print(f'Warning: skipped {len(skipped)} file(s) without valid frontmatter:', file=sys.stderr)
+        for s in skipped:
+            print(f'  - {s}', file=sys.stderr)
 
     counts = defaultdict(int)
     for _, fm in entries:
@@ -65,20 +79,24 @@ def main():
             f'{fm.get("tags", "").split(",")[0].strip()} |'
         )
 
-    CATALOG.write_text(
-        '# 提示词目录\n\n'
-        f'当前共拆分出 **{len(entries)}** 个提示词文件。\n\n'
-        '## 分类统计\n\n'
-        '| 分类 | 数量 | 说明 |\n'
-        '| --- | ---: | --- |\n'
-        + '\n'.join(cat_rows)
-        + '\n\n## 全量索引\n\n'
-        '| 分类 | 子类 | 标题 | 状态 | 主标签 |\n'
-        '| --- | --- | --- | --- | --- |\n'
-        + '\n'.join(item_rows)
-        + '\n',
-        encoding='utf-8',
-    )
+    try:
+        CATALOG.write_text(
+            '# 提示词目录\n\n'
+            f'当前共拆分出 **{len(entries)}** 个提示词文件。\n\n'
+            '## 分类统计\n\n'
+            '| 分类 | 数量 | 说明 |\n'
+            '| --- | ---: | --- |\n'
+            + '\n'.join(cat_rows)
+            + '\n\n## 全量索引\n\n'
+            '| 分类 | 子类 | 标题 | 状态 | 主标签 |\n'
+            '| --- | --- | --- | --- | --- |\n'
+            + '\n'.join(item_rows)
+            + '\n',
+            encoding='utf-8',
+        )
+    except OSError as exc:
+        print(f'Error: failed to write {CATALOG}: {exc}', file=sys.stderr)
+        sys.exit(1)
     print(f'Generated {CATALOG.relative_to(ROOT)} with {len(entries)} entries.')
 
 
