@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from html import escape
@@ -122,6 +123,7 @@ class Prompt:
     slug: str
 
 
+
 def extract_description(body: str) -> str:
     match = re.search(r"## 简介\s+(.+?)(?:\n## |\Z)", body, re.S)
     if not match:
@@ -131,10 +133,15 @@ def extract_description(body: str) -> str:
 
 
 def load_prompts() -> list[Prompt]:
+    if not PROMPTS_DIR.is_dir():
+        print(f"Error: prompts directory not found: {PROMPTS_DIR}", file=sys.stderr)
+        sys.exit(1)
     prompts = []
+    skipped = []
     for path in collect_prompt_files():
         fm, body = parse_frontmatter(path)
         if not fm:
+            skipped.append(path.relative_to(ROOT).as_posix())
             continue
         rel = path.relative_to(ROOT).as_posix()
         tags = [tag.strip() for tag in fm.get("tags", "").split(",") if tag.strip()]
@@ -151,6 +158,10 @@ def load_prompts() -> list[Prompt]:
                 slug=path.stem,
             )
         )
+    if skipped:
+        print(f"Warning: skipped {len(skipped)} file(s) without valid frontmatter:", file=sys.stderr)
+        for s in skipped:
+            print(f"  - {s}", file=sys.stderr)
     return prompts
 
 
@@ -163,6 +174,8 @@ def tag_list(tags: list[str]) -> str:
 
 
 def build_category_cards(counts: dict[str, int], total: int) -> str:
+    if not counts:
+        return ""
     max_count = max(counts.values())
     cards = []
     for category in CATEGORY_ORDER:
@@ -210,6 +223,7 @@ def build_featured(prompts: list[Prompt]) -> str:
     for slug in FEATURED_SLUGS:
         prompt = by_slug.get(slug)
         if not prompt:
+            print(f"Warning: featured slug '{slug}' not found in prompts", file=sys.stderr)
             continue
         cards.append(
             f"""
@@ -245,8 +259,10 @@ def build_sections(prompts: list[Prompt]) -> str:
         cards = []
         for slug in REPRESENTATIVE_SLUGS[category]:
             prompt = by_slug.get(slug)
-            if prompt:
-                cards.append(build_prompt_card(prompt, color))
+            if not prompt:
+                print(f"Warning: representative slug '{slug}' for {category} not found", file=sys.stderr)
+                continue
+            cards.append(build_prompt_card(prompt, color))
         sections.append(
             f"""
             <section class="category-section" id="{escape(category)}">
@@ -804,9 +820,16 @@ def build_html(prompts: list[Prompt]) -> str:
 
 def main() -> None:
     prompts = load_prompts()
+    if not prompts:
+        print("Error: no prompts loaded; cannot generate webpage", file=sys.stderr)
+        sys.exit(1)
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     html = "\n".join(line.rstrip() for line in build_html(prompts).splitlines()) + "\n"
-    OUTPUT.write_text(html, encoding="utf-8")
+    try:
+        OUTPUT.write_text(html, encoding="utf-8")
+    except OSError as exc:
+        print(f"Error: failed to write {OUTPUT}: {exc}", file=sys.stderr)
+        sys.exit(1)
     print(f"Generated {OUTPUT.relative_to(ROOT)} with {len(prompts)} prompts.")
 
 

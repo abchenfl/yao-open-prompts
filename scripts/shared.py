@@ -2,6 +2,7 @@
 """Shared utilities for prompt-file processing scripts."""
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 
@@ -26,10 +27,15 @@ def parse_frontmatter(path: Path) -> tuple[dict[str, str], str]:
 
     Returns a ``(metadata, body)`` tuple.  *metadata* is a dict of
     key/value pairs extracted from the ``---`` block; *body* is
-    everything after the closing ``---``.  If no valid frontmatter is
-    found, *metadata* is an empty dict and *body* is the full text.
+    everything after the closing ``---``.  If the file cannot be read
+    or has no valid frontmatter, *metadata* is an empty dict and *body*
+    is the full text (or empty on read failure).
     """
-    text = path.read_text(encoding="utf-8")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f"Warning: cannot read {path}: {exc}", file=sys.stderr)
+        return {}, ""
     if not text.startswith("---\n"):
         return {}, text
     end = text.find("\n---\n", 4)

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 import sys
 
-from shared import ROOT, collect_prompt_files, parse_frontmatter
+from shared import ROOT, PROMPTS_DIR, collect_prompt_files, parse_frontmatter
 
 REQUIRED = ['title', 'category', 'subcategory', 'source_section', 'author', 'version', 'status', 'tags']
 VALID_STATUS = {'active', 'draft', 'third-party-review'}
 
 
 def main():
+    if not PROMPTS_DIR.is_dir():
+        print(f'Error: prompts directory not found: {PROMPTS_DIR}', file=sys.stderr)
+        sys.exit(1)
     errors = []
     warnings = []
     files = collect_prompt_files()
@@ -15,7 +18,7 @@ def main():
     for path in files:
         fm, body = parse_frontmatter(path)
         rel = path.relative_to(ROOT)
-        if not fm or fm == {}:
+        if not fm:
             errors.append(f'{rel}: missing frontmatter')
             continue
         for key in REQUIRED:
