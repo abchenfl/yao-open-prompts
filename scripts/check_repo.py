@@ -9,7 +9,12 @@ VALID_STATUS = {'active', 'draft', 'third-party-review'}
 
 
 def parse_frontmatter(path: Path):
-    text = path.read_text(encoding='utf-8')
+    try:
+        text = path.read_text(encoding='utf-8')
+    except OSError as exc:
+        raise OSError(f'cannot read {path}: {exc}') from exc
+    except UnicodeDecodeError as exc:
+        raise ValueError(f'encoding error in {path}: {exc}') from exc
     if not text.startswith('---\n'):
         return None, text
     end = text.find('\n---\n', 4)
@@ -25,13 +30,20 @@ def parse_frontmatter(path: Path):
 
 
 def main():
+    if not PROMPTS.is_dir():
+        print(f'Error: prompts directory not found: {PROMPTS}', file=sys.stderr)
+        sys.exit(1)
     errors = []
     warnings = []
     files = [p for p in sorted(PROMPTS.rglob('*.md')) if p.name != 'README.md']
     titles = {}
     for path in files:
-        fm, body = parse_frontmatter(path)
         rel = path.relative_to(ROOT)
+        try:
+            fm, body = parse_frontmatter(path)
+        except (OSError, ValueError) as exc:
+            errors.append(f'{rel}: {exc}')
+            continue
         if not fm:
             errors.append(f'{rel}: missing frontmatter')
             continue
